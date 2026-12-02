@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#75619a">
+  <meta name="description" content="Track student allowance, spending, and budget limits.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Allowance Manager">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Student Allowance Budget Manager</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">A</span>Allowance Manager</a>
+      <button id="install-button" class="install-button" type="button">Install app</button>
+    </header>
+
+    <section class="hero">
+      <div><p class="eyebrow">STUDENT MONEY PLANNER</p><h1>Make your allowance<br><span>go further.</span></h1><p class="hero-copy">Record money coming in, keep an eye on spending, and stay within your limit.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="wallet"><span class="wallet-line"></span><span class="wallet-button">₱</span><span class="wallet-slot"></span></div><div class="spark">✦</div></div>
+    </section>
+
+    <section class="limit-card">
+      <div class="limit-top"><div><p class="eyebrow">SPENDING PLAN</p><h2>Set your spending limit</h2></div><span class="limit-icon">₱</span></div>
+      <div class="limit-input-wrap"><span>₱</span><input id="limit-input" type="number" min="0" step="0.01" value="3000" aria-label="Spending limit"></div>
+      <div class="limit-progress"><span id="limit-progress-bar"></span></div>
+      <div class="limit-meta"><span id="limit-spent">₱0.00 spent</span><span id="limit-percent">0% of limit</span></div>
+      <p id="limit-message" class="limit-message">Choose a limit to guide your spending.</p>
+    </section>
+
+    <section class="summary-grid" aria-label="Money summary">
+      <article class="summary-card balance-card"><span class="summary-icon">◉</span><p>Available balance</p><strong id="balance-total">₱0.00</strong><span id="balance-note" class="summary-note">Money received minus spending</span></article>
+      <article class="summary-card"><span class="summary-icon income-icon">↓</span><p>Money received</p><strong id="income-total">₱0.00</strong><span class="summary-note">Allowance and other money</span></article>
+      <article class="summary-card"><span class="summary-icon expense-icon">↑</span><p>Total spent</p><strong id="expense-total">₱0.00</strong><span class="summary-note">All recorded expenses</span></article>
+    </section>
+
+    <section class="main-grid">
+      <section class="panel entry-panel">
+        <div class="section-heading"><div><p class="eyebrow">ADD A RECORD</p><h2>New transaction</h2></div><span class="step-badge">01</span></div>
+        <form id="transaction-form">
+          <label for="transaction-type">Transaction type</label>
+          <select id="transaction-type"><option value="expense">Money spent</option><option value="income">Money received</option></select>
+          <label for="description-input">Description</label>
+          <input id="description-input" type="text" maxlength="70" placeholder="e.g. Lunch or weekly allowance" required>
+          <div class="form-row">
+            <div><label for="category-input">Category</label><select id="category-input"></select></div>
+            <div><label for="amount-input">Amount (₱)</label><input id="amount-input" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+          </div>
+          <label for="date-input">Date</label>
+          <input id="date-input" type="date" required>
+          <button class="add-button" type="submit">＋ Add transaction</button>
+        </form>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-heading history-heading"><div><p class="eyebrow">YOUR MONEY ACTIVITY</p><h2>Transaction history</h2></div><span id="record-count" class="record-count">0 records</span></div>
+        <div class="toolbar"><label class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Search transactions" aria-label="Search transactions"></label><select id="filter-input" aria-label="Filter by type"><option value="all">All records</option><option value="income">Money received</option><option value="expense">Money spent</option></select></div>
+        <div id="transaction-list" class="transaction-list" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <footer><span>Student Allowance Budget Manager</span><span>Records stay saved on this device.</span></footer>
+  </main>
+</body>
+</html>
